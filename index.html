@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HarbourView Estates</title>
+<meta name="description" content="A browser demo of the HarbourView Estates PostgreSQL database.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d4f5c'/><path d='M7 16l9-8 9 8v9H7z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>HarbourView Estates</strong><span>Database demo</span></div>
+  <nav aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#properties">Properties</a>
+    <a href="#queries">Queries</a>
+  </nav>
+</header>
+
+<main>
+  <p id="status" role="status">Starting PostgreSQL in your browser…</p>
+
+  <section id="overview" hidden>
+    <h1>Agency overview</h1>
+    <dl id="kpis" class="kpis"></dl>
+    <div class="split">
+      <div>
+        <h2>Branches</h2>
+        <div id="branches" class="scroll"></div>
+      </div>
+      <div>
+        <h2>Offers by status</h2>
+        <div id="offers"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="properties" hidden>
+    <h1>Properties</h1>
+    <form id="filters" class="filters">
+      <label>Branch <select name="branch"><option value="">All branches</option></select></label>
+      <label>For <select name="tenancy"><option value="">Sale or let</option><option value="Sale">Sale</option><option value="Let">Let</option></select></label>
+      <label>Bedrooms <select name="beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+      <label>Search <input name="q" type="search" placeholder="Address or postcode"></label>
+      <label class="check"><input name="active" type="checkbox" checked> Active listings only</label>
+    </form>
+    <p id="count" class="muted" aria-live="polite"></p>
+    <div id="list" class="cards"></div>
+  </section>
+
+  <section id="queries" hidden>
+    <h1>Queries</h1>
+    <p class="muted">Pick one of the four business questions, or edit the SQL and run your own.</p>
+    <div id="presets" class="presets"></div>
+    <label class="sr" for="sql">SQL</label>
+    <textarea id="sql" spellcheck="false" rows="16"></textarea>
+    <div class="run"><button id="run" type="button">Run query</button><span class="muted">Ctrl + Enter. Changes last until you reload the page.</span></div>
+    <p id="result-info" role="status"></p>
+    <div id="result" class="scroll"></div>
+  </section>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
+
+<footer>All people, properties and figures are made-up sample data. <a href="https://github.com/AlexDaProgrammer/harbourview-estates-db">Database project on GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
